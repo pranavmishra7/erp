@@ -1,0 +1,81 @@
+<div class="erp-container">
+  <div class="page-header">
+    <h1>Organization Branding</h1>
+    <p>Configure how your enterprise platform looks for all users.</p>
+  </div>
+
+  <div class="grid-layout">
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-card-title>Branding Configuration</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="brandForm" class="branding-form">
+          <div class="row">
+            <mat-form-field appearance="outline" class="col">
+              <mat-label>Application Title</mat-label>
+              <input matInput formControlName="appTitle">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col">
+              <mat-label>Company Name</mat-label>
+              <input matInput formControlName="companyName">
+            </mat-form-field>
+          </div>
+
+          <div class="row">
+            <mat-form-field appearance="outline" class="col">
+              <mat-label>Primary Color</mat-label>
+              <input matInput type="color" formControlName="primaryColor">
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="col">
+              <mat-label>Secondary Color</mat-label>
+              <input matInput type="color" formControlName="secondaryColor">
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Logo URL</mat-label>
+            <input matInput formControlName="logoUrl">
+            <mat-hint>Enter a public URL for your company logo</mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Registration / Tax Details</mat-label>
+            <input matInput formControlName="registrationDetails">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Corporate Address</mat-label>
+            <textarea matInput rows="3" formControlName="address"></textarea>
+          </mat-form-field>
+        </form>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-button (click)="reset()">RESET TO DEFAULT</button>
+        <button mat-raised-button color="primary" (click)="save()">SAVE CONFIGURATION</button>
+      </mat-card-actions>
+    </mat-card>
+
+    <div class="preview-section">
+      <h3>Live Preview</h3>
+      <div class="preview-card" [style.border-top-color]="brandForm.get('primaryColor')?.value">
+        <div class="preview-header" [style.background-color]="brandForm.get('primaryColor')?.value">
+          <img [src]="brandForm.get('logoUrl')?.value" alt="Preview Logo">
+          <span>{{ brandForm.get('appTitle')?.value }}</span>
+        </div>
+        <div class="preview-body">
+            <div class="preview-sidebar" [style.background-color]="'#fff'">
+                <div class="skeleton-line" style="width: 80%"></div>
+                <div class="skeleton-line" style="width: 60%"></div>
+                <div class="skeleton-line" style="width: 70%"></div>
+            </div>
+            <div class="preview-content">
+                <strong>{{ brandForm.get('companyName')?.value }}</strong>
+                <p>{{ brandForm.get('address')?.value }}</p>
+                <div class="skeleton-rect"></div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

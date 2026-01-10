@@ -1,0 +1,31 @@
+.renderer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    h1 { margin: 0; }
+}
+
+.meta-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.dynamic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 24px;
+}
+
+.not-found {
+    text-align: center;
+    padding: 64px;
+    color: #666;
+    mat-icon { font-size: 64px; height: 64px; width: 64px; color: #ddd; }
+}
+
+.runtime-card {
+    border-top: 4px solid var(--primary-color);
+}

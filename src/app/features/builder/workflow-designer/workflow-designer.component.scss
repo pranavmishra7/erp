@@ -1,0 +1,59 @@
+.designer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    h1 { margin-bottom: 4px; }
+}
+
+.designer-canvas {
+    background: #eef2f5;
+    border-radius: 12px;
+    padding: 48px;
+    min-height: 600px;
+    display: flex;
+    justify-content: center;
+}
+
+.workflow-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.node-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.workflow-node {
+    width: 400px;
+    border-left: 6px solid #1a73e8;
+    &.start { border-left-color: #4caf50; }
+    &.end { border-left-color: #757575; }
+}
+
+.connector-line {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    color: #999;
+    mat-icon { font-size: 24px; width: 24px; height: 24px; }
+}
+
+.add-btn {
+    margin-top: 24px;
+}
+
+.help-text {
+    font-size: 13px;
+    color: #777;
+    margin: 8px 0;
+}
+
+.small-field {
+    width: 100%;
+    margin-top: 8px;
+}

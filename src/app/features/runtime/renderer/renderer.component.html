@@ -1,0 +1,64 @@
+<div class="erp-container">
+    @if (formMeta) {
+        <div class="renderer-header">
+            <div>
+                <h1>{{ formMeta.name }}</h1>
+                <div class="meta-tags">
+                   <span class="status-chip draft">VERSION {{ formMeta.version }}</span>
+                   <span class="status-chip approved">SYSTEM READY</span>
+                </div>
+            </div>
+            <div class="actions">
+                <button mat-button (click)="goBack()">CANCEL</button>
+                <button mat-raised-button color="primary" (click)="submit()" [disabled]="formGroup.invalid">
+                    <mat-icon>send</mat-icon>
+                    SUBMIT TO WORKFLOW
+                </button>
+            </div>
+        </div>
+
+        <mat-card class="runtime-card mat-elevation-z3">
+            <mat-card-content>
+                <form [formGroup]="formGroup" class="dynamic-grid">
+                    @for (field of formMeta.fields; track field.id) {
+                        <div class="field-container">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>{{ field.label }}</mat-label>
+                                
+                                @if (field.type === 'text') {
+                                    <input matInput [formControlName]="field.id" [placeholder]="field.placeholder || ''">
+                                }
+                                @if (field.type === 'number') {
+                                    <input matInput type="number" [formControlName]="field.id">
+                                }
+                                @if (field.type === 'date') {
+                                    <input matInput type="date" [formControlName]="field.id">
+                                }
+                                @if (field.type === 'decimal') {
+                                    <input matInput type="number" step="0.01" [formControlName]="field.id">
+                                    <span matPrefix>$&nbsp;</span>
+                                }
+                                @if (field.type === 'lookup') {
+                                    <mat-select [formControlName]="field.id">
+                                        <mat-option value="L001">Master Value 01</mat-option>
+                                        <mat-option value="L002">Master Value 02</mat-option>
+                                    </mat-select>
+                                }
+
+                                @if (formGroup.get(field.id)?.hasError('required')) {
+                                    <mat-error>Field is required</mat-error>
+                                }
+                            </mat-form-field>
+                        </div>
+                    }
+                </form>
+            </mat-card-content>
+        </mat-card>
+    } @else {
+        <div class="not-found">
+            <mat-icon>error_outline</mat-icon>
+            <h2>Metadata Not Found</h2>
+            <p>Go to form builder and publish a form first.</p>
+        </div>
+    }
+</div>

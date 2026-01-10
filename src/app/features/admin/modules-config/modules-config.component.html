@@ -1,0 +1,23 @@
+<div class="erp-container">
+    <h1>Module Configuration</h1>
+    <p>Enable or disable core ERP modules for your organization</p>
+
+    <div class="modules-grid">
+        @for (mod of modules; track mod.id) {
+            <mat-card class="module-card">
+                <mat-card-header>
+                   <mat-icon mat-card-avatar [style.color]="mod.color">{{ mod.icon }}</mat-icon>
+                   <mat-card-title>{{ mod.name }}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>{{ mod.description }}</p>
+                </mat-card-content>
+                <mat-card-actions>
+                    <mat-slide-toggle [(ngModel)]="mod.enabled" (change)="save()">
+                        {{ mod.enabled ? 'ACTIVE' : 'INACTIVE' }}
+                    </mat-slide-toggle>
+                </mat-card-actions>
+            </mat-card>
+        }
+    </div>
+</div>
