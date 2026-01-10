@@ -1,65 +1,48 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { BrandingService } from '../../../core/services/branding.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule
-  ],
+  imports: [CommonModule, ReactiveFormsModule, MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
   loginForm: FormGroup;
-  hidePassword = true;
-  isLoading = signal(false);
-  errorMessage = signal<string | null>(null);
+  loading = false;
+  error = '';
 
   constructor(
     private fb: FormBuilder,
-    private authService: AuthService,
+    private auth: AuthService,
     private router: Router,
-    public brandingService: BrandingService
+    public branding: BrandingService
   ) {
     this.loginForm = this.fb.group({
-      username: ['', Validators.required],
-      password: ['', Validators.required]
+      username: ['admin', Validators.required],
+      password: ['admin123', Validators.required]
     });
   }
 
   onSubmit() {
     if (this.loginForm.invalid) return;
-    
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
+    this.loading = true;
     const { username, password } = this.loginForm.value;
-
-    this.authService.login(username, password).subscribe({
-      next: () => {
-        this.isLoading.set(false);
-        this.router.navigate(['/dashboard']);
-      },
+    
+    this.auth.login(username, password).subscribe({
+      next: () => this.router.navigate(['/']),
       error: () => {
-        this.isLoading.set(false);
-        this.errorMessage.set('Invalid credentials. Try admin/admin123 or mgr/mgr123');
+        this.error = 'Invalid credentials';
+        this.loading = false;
       }
     });
   }

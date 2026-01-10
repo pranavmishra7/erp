@@ -7,6 +7,6 @@ export const ADMIN_ROUTES: Routes = [
   },
   {
     path: 'modules',
-    loadComponent: () => import('./modules-config/modules-config.component').then(m => m.ModulesConfigComponent)
+    loadComponent: () => import('./module-manager/module-manager.component').then(m => m.ModuleManagerComponent)
   }
 ];

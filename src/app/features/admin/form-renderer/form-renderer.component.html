@@ -1,0 +1,52 @@
+<form [formGroup]="dynamicForm" (ngSubmit)="onSubmit()" class="renderer-container">
+  <div class="form-grid">
+    @for (field of schema.fields; track field.id) {
+      <div class="field-item" [style.grid-column]="'span ' + field.gridWidth">
+        
+        <!-- Text & Textarea -->
+        <mat-form-field *ngIf="field.type === 'text' || field.type === 'textarea'" appearance="outline">
+          <mat-label>{{field.label}}</mat-label>
+          <input *ngIf="field.type === 'text'" matInput [formControlName]="field.id" [placeholder]="field.placeholder || ''">
+          <textarea *ngIf="field.type === 'textarea'" matInput [formControlName]="field.id" [placeholder]="field.placeholder || ''"></textarea>
+          <mat-error *ngIf="dynamicForm.get(field.id)?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+
+        <!-- Number -->
+        <mat-form-field *ngIf="field.type === 'number'" appearance="outline">
+          <mat-label>{{field.label}}</mat-label>
+          <input matInput type="number" [formControlName]="field.id" [placeholder]="field.placeholder || ''">
+        </mat-form-field>
+
+        <!-- Select -->
+        <mat-form-field *ngIf="field.type === 'select'" appearance="outline">
+          <mat-label>{{field.label}}</mat-label>
+          <mat-select [formControlName]="field.id">
+            @for (opt of field.options; track opt.value) {
+              <mat-option [value]="opt.value">{{opt.label}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Date -->
+        <mat-form-field *ngIf="field.type === 'date'" appearance="outline">
+          <mat-label>{{field.label}}</mat-label>
+          <input matInput [matDatepicker]="picker" [formControlName]="field.id">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <!-- Checkbox -->
+        <div *ngIf="field.type === 'checkbox'" class="checkbox-container">
+          <mat-checkbox [formControlName]="field.id">{{field.label}}</mat-checkbox>
+        </div>
+
+      </div>
+    }
+  </div>
+
+  <div class="form-footer">
+    <button mat-flat-button color="primary" type="submit" [disabled]="!dynamicForm.valid">
+      Submit Data
+    </button>
+  </div>
+</form>

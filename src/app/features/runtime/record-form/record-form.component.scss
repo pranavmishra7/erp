@@ -1,0 +1,22 @@
+.breadcrumb {
+  margin-bottom: 16px;
+  a { text-decoration: none; color: #777; }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.field-item {
+  mat-form-field { width: 100%; }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/guards/auth.guard';
-import { LayoutComponent } from './core/layout/layout.component';
+import { AuthGuard } from './core/guards/auth.guard';
+import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
 
 export const routes: Routes = [
   {
@@ -9,10 +9,9 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: LayoutComponent,
-    canActivate: [authGuard],
+    component: MainLayoutComponent,
+    canActivate: [AuthGuard],
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
         path: 'dashboard',
         loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
@@ -22,14 +21,22 @@ export const routes: Routes = [
         loadChildren: () => import('./features/admin/admin.routes').then(m => m.ADMIN_ROUTES)
       },
       {
-        path: 'builder',
-        loadChildren: () => import('./features/builder/builder.routes').then(m => m.BUILDER_ROUTES)
+        path: 'workspace/:moduleId',
+        loadComponent: () => import('./features/runtime/workspace/workspace.component').then(m => m.WorkspaceComponent)
       },
       {
-        path: 'runtime',
-        loadChildren: () => import('./features/runtime/runtime.routes').then(m => m.RUNTIME_ROUTES)
-      }
+        path: 'workspace/:moduleId/form/:formId',
+        loadComponent: () => import('./features/runtime/record-form/record-form.component').then(m => m.RecordFormComponent)
+      },
+      {
+        path: 'workspace/:moduleId/form/:formId/:recordId',
+        loadComponent: () => import('./features/runtime/record-form/record-form.component').then(m => m.RecordFormComponent)
+      },
+      // {
+      //   path: 'inbox',
+      //   loadComponent: () => import('./features/runtime/inbox/inbox.component').then(m => m.InboxComponent)
+      // },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
-  },
-  { path: '**', redirectTo: 'dashboard' }
+  }
 ];

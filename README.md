@@ -1,49 +1,41 @@
-# Nexus ERP - Configurable ERP Platform
+# Configurable ERP Platform (Angular 18.1)
 
-This is a professional, metadata-driven ERP platform built with Angular 18. It allows organizations to configure branding, design forms via drag-and-drop, and automate workflows without writing code.
+A professional, module-driven ERP UI framework where branding, modules, and forms can be defined at runtime.
 
-## Key Features
-- **Dynamic Branding**: Configure logo and theme colors via UI; changes apply instantly globally.
-- **Low-Code Form Builder**: Visual designer to create business forms stored as JSON metadata.
-- **Workflow Automation**: Define multi-stage approval chains for any business process.
-- **Metadata Runtime**: A generic engine that renders forms and manages states at runtime.
-- **Mock Security**: Fully offline Auth system using LocalStorage and RxJS.
+## Core Features
+- **Dynamic Module Management**: Add/remove ERP modules (Purchasing, HR, etc.) instantly.
+- **Low-Code Form Renderer**: Generic renderer for JSON-based form definitions.
+- **Branding Engine**: Dynamically update app theme colors, logos, and titles.
+- **Record Lifecycle**: Create, update, and archive records.
+- **Mock Auth**: Simulated roles (Admin, Manager, User) and JWT-like flows.
+- **Modern UI**: Built with Angular Material 18 and SCSS.
 
 ## Prerequisites
-- Node.js: `v22.4.1`
-- npm: `10.8.1`
-- Angular CLI: `18.1.0`
+- **Node.js**: v22.4.1 (or compatible 20+)
+- **npm**: v10.8.1
+- **Angular CLI**: v18.1.0
 
 ## Installation
 
-1. Install project dependencies:
+1. Install dependencies:
     npm install
 
-2. Run the application:
-    ng serve
+2. Start the application:
+    npm start
 
-3. Open your browser:
-    Navigate to `http://localhost:4200`
+3. Open in browser:
+    http://localhost:4200
 
-## Default Login Credentials
-- **Administrator Role**: 
-  - Username: `admin`
-  - Password: `any` (Mocked)
-- **Manager Role**:
-  - Username: `mgr`
-  - Password: `any` (Mocked)
+## Login Credentials
+- **Admin**: `admin` / `admin123` (Can manage branding/modules)
+- **Manager**: `mgr` / `mgr123`
+- **Standard User**: `user` / `user123`
 
-## User Journey
-1. **Login**: Use `admin`.
-2. **Branding**: Go to "Branding" in sidebar, change the primary color and save.
-3. **Build Form**: Go to "Form Builder", drag "Short Text" and "Currency" fields. Click "Publish".
-4. **Automate**: Go to "Workflows", add an approval stage for "MANAGER". Save.
-5. **Data Entry**: Go to "Live Forms", select your new form, fill it out, and "Submit".
-6. **Approve**: Go to "My Inbox" to see the pending transaction. Use the context menu to "Approve" it.
+## Configuration
+- **Branding**: Navigate to Administration > Branding. Changing the colors here updates the CSS variables used across the UI in real-time.
+- **Modules**: Navigate to Administration > Manage Modules. Added modules will appear in the sidebar automatically.
+- **Local Storage**: All data is persisted in the browser's `localStorage` for zero-backend dependency.
 
-## Technical Architecture
-- **Framework**: Angular 18 (Standalone Components)
-- **UI Library**: Angular Material 18
-- **Drag & Drop**: Angular CDK
-- **Data Persistence**: LocalStorage (Simulated Backend)
-- **States**: Reactive Forms & RxJS Signals
+## Troubleshooting
+- **Material Theme Not Loading**: Ensure `@angular/material` is installed correctly. Note the `@angular/material/prebuilt-themes/azure-blue.css` import in `angular.json`.
+- **Node Version Issue**: If running on older Node versions, use `nvm` to switch to v22.

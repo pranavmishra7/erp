@@ -1,54 +1,48 @@
+/* Global ERP Styles */
 :root {
-  --primary-color: #1a73e8;
-  --secondary-color: #5f6368;
-  --accent-color: #ff4081;
-  --background-color: #f8f9fa;
-  --sidebar-width: 260px;
+  --primary-color: #3f51b5;
+  --secondary-color: #f50057;
 }
 
 html, body { 
   height: 100%; 
   margin: 0; 
   font-family: Roboto, "Helvetica Neue", sans-serif; 
-  background-color: var(--background-color);
 }
 
-.spacer {
-  flex: 1 1 auto;
+.primary-bg { background-color: var(--primary-color) !important; color: white; }
+.secondary-bg { background-color: var(--secondary-color) !important; color: white; }
+.primary-text { color: var(--primary-color); }
+
+.spacer { flex: 1 1 auto; }
+
+.page-container {
+  padding: 24px;
+  animation: fadeIn 0.3s ease-in;
 }
 
-.full-width {
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mat-mdc-card {
+  margin-bottom: 20px;
+}
+
+.erp-table {
   width: 100%;
 }
 
-.card-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .status-chip {
-  padding: 4px 12px;
-  border-radius: 16px;
+  padding: 4px 8px;
+  border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
-  text-transform: uppercase;
   
-  &.draft { background: #e0e0e0; color: #616161; }
-  &.pending { background: #fff9c4; color: #fbc02d; }
-  &.approved { background: #c8e6c9; color: #388e3c; }
-  &.rejected { background: #ffcdd2; color: #d32f2f; }
-}
-
-.erp-container {
-  padding: 24px;
-}
-
-/* Material Overrides for Dynamic Branding */
-.mat-toolbar.mat-primary {
-  background-color: var(--primary-color) !important;
-}
-
-.mat-mdc-button.mat-primary, .mat-mdc-raised-button.mat-primary {
-  --mdc-filled-button-container-color: var(--primary-color);
+  &.Draft { background: #e0e0e0; color: #616161; }
+  &.Submitted { background: #bbdefb; color: #1976d2; }
+  &.In Approval { background: #fff9c4; color: #fbc02d; }
+  &.Approved { background: #c8e6c9; color: #388e3c; }
+  &.Rejected { background: #ffcdd2; color: #d32f2f; }
 }

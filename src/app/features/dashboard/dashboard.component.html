@@ -1,72 +1,35 @@
-<div class="erp-container">
-    <div class="welcome-banner">
-        <h2>Greetings, {{ authService.currentUser()?.displayName }}!</h2>
-        <p>Enterprise health summary for {{ today | date:'longDate' }}</p>
-    </div>
+<div class="page-container">
+  <h1>Dashboard Overview</h1>
+  
+  <div class="stats-grid">
+    <mat-card class="stat-card primary-bg">
+      <mat-icon>layers</mat-icon>
+      <div class="stat-value">{{ moduleService.modules().length }}</div>
+      <div class="stat-label">Active Modules</div>
+    </mat-card>
 
-    <div class="stats-row">
-        <mat-card class="stat-card">
-            <div class="stat-content">
-                <div class="stat-label">Pending Approvals</div>
-                <div class="stat-value">{{ pendingCount }}</div>
-            </div>
-            <mat-icon class="stat-icon">pending_actions</mat-icon>
-        </mat-card>
-        <mat-card class="stat-card prim">
-            <div class="stat-content">
-                <div class="stat-label">Active Modules</div>
-                <div class="stat-value">12</div>
-            </div>
-            <mat-icon class="stat-icon">apps</mat-icon>
-        </mat-card>
-        <mat-card class="stat-card">
-            <div class="stat-content">
-                <div class="stat-label">Total Transactions</div>
-                <div class="stat-value">{{ totalCount }}</div>
-            </div>
-            <mat-icon class="stat-icon">receipt_long</mat-icon>
-        </mat-card>
-    </div>
+    <mat-card class="stat-card">
+      <mat-icon class="primary-text">description</mat-icon>
+      <div class="stat-value">{{ moduleService.records().length }}</div>
+      <div class="stat-label">Total Records</div>
+    </mat-card>
 
-    <div class="dashboard-grid">
-        <mat-card class="grid-card">
-            <mat-card-header>
-                <mat-card-title>Quick Actions</mat-card-title>
-            </mat-card-header>
-            <mat-card-content class="actions-grid">
-                <button mat-stroked-button routerLink="/runtime/forms">
-                    <mat-icon>edit_note</mat-icon> NEW ENTRY
-                </button>
-                <button mat-stroked-button routerLink="/builder/forms">
-                    <mat-icon>design_services</mat-icon> DESIGN SCREEN
-                </button>
-                <button mat-stroked-button routerLink="/builder/workflows">
-                    <mat-icon>account_tree</mat-icon> AUTOMATE
-                </button>
-                <button mat-stroked-button routerLink="/admin/branding">
-                    <mat-icon>palette</mat-icon> THEME SETUP
-                </button>
-            </mat-card-content>
-        </mat-card>
+    <mat-card class="stat-card">
+      <mat-icon color="accent">assignment_turned_in</mat-icon>
+      <div class="stat-value">3</div>
+      <div class="stat-label">Pending Approvals</div>
+    </mat-card>
+  </div>
 
-        <mat-card class="grid-card">
-            <mat-card-header>
-                <mat-card-title>System Health</mat-card-title>
-            </mat-card-header>
-            <mat-card-content>
-                <div class="health-item">
-                    <span>Database Engine</span>
-                    <mat-chip-set><mat-chip class="ok">OPTIMAL</mat-chip></mat-chip-set>
-                </div>
-                <div class="health-item">
-                    <span>Workflow Engine</span>
-                    <mat-chip-set><mat-chip class="ok">RUNNING</mat-chip></mat-chip-set>
-                </div>
-                <div class="health-item">
-                    <span>Metadata Cache</span>
-                    <mat-chip-set><mat-chip class="ok">SYNCED</mat-chip></mat-chip-set>
-                </div>
-            </mat-card-content>
-        </mat-card>
+  <h2 style="margin-top: 40px;">Recent Activity</h2>
+  <mat-card>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let rec of moduleService.records().slice(-5).reverse()">
+         <mat-icon>history</mat-icon>
+         <span>New record added to module <strong>{{ rec.moduleId.substring(0,5) }}</strong></span>
+         <span class="spacer"></span>
+         <span class="activity-date">{{ rec.createdAt | date }}</span>
+      </div>
     </div>
+  </mat-card>
 </div>

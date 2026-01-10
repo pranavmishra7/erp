@@ -1,46 +1,31 @@
 <div class="login-container">
-  <mat-card class="login-card mat-elevation-z8">
-    <div class="login-header" [style.background-color]="brandingService.config().primaryColor">
-      <img [src]="brandingService.config().logoUrl" class="login-logo" alt="Logo">
-      <h2>{{ brandingService.config().appTitle }}</h2>
-      <p>Continuous Enterprise Flow</p>
+  <mat-card class="login-card">
+    <div class="logo-area">
+      <img [src]="branding.config().logoUrl" alt="logo" width="80">
+      <h2>{{ branding.config().companyName }}</h2>
+      <p>{{ branding.config().appTitle }}</p>
     </div>
-
-    <mat-card-content>
-      @if (errorMessage()) {
-        <div class="error-box">
-          {{ errorMessage() }}
-        </div>
-      }
-
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Username</mat-label>
-          <input matInput formControlName="username" placeholder="Enter (admin) or (mgr)">
-          <mat-icon matPrefix>person</mat-icon>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Password</mat-label>
-          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
-          <mat-icon matPrefix>lock</mat-icon>
-          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
-            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-          </button>
-        </mat-form-field>
-
-        <button mat-raised-button color="primary" class="full-width login-btn" [disabled]="isLoading() || loginForm.invalid">
-          @if (isLoading()) {
-            <mat-spinner diameter="20"></mat-spinner>
-          } @else {
-            LOGIN
-          }
-        </button>
-      </form>
-    </mat-card-content>
-
-    <div class="login-footer">
-       <small>{{ brandingService.config().companyName }}</small>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username">
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password">
+      </mat-form-field>
+      
+      <div *ngIf="error" class="error-msg">{{ error }}</div>
+      
+      <button mat-raised-button color="primary" class="full-width login-btn" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Sign In' }}
+      </button>
+    </form>
+    
+    <div class="hint">
+      Default: admin / admin123
     </div>
   </mat-card>
 </div>

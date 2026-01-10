@@ -1,57 +1,54 @@
 import { Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, of, delay, tap } from 'rxjs';
+import { of, delay, tap } from 'rxjs';
 
 export interface User {
+  id: string;
   username: string;
-  role: 'ADMIN' | 'MANAGER' | 'USER';
-  displayName: string;
-  token: string;
+  role: 'Administrator' | 'Manager' | 'User';
+  name: string;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly AUTH_KEY = 'erp_auth_user';
-  currentUser = signal<User | null>(this.getStoredUser());
+  currentUser = signal<User | null>(null);
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    const saved = localStorage.getItem('erp_auth');
+    if (saved) this.currentUser.set(JSON.parse(saved));
+  }
 
-  login(username: string, password: string): Observable<User> {
-    // Mock authentication logic
-    let role: 'ADMIN' | 'MANAGER' | 'USER' = 'USER';
-    if (username === 'admin') role = 'ADMIN';
-    if (username === 'mgr') role = 'MANAGER';
+  login(username: string, pass: string) {
+    // Mock simulation
+    let role: 'Administrator' | 'Manager' | 'User' = 'User';
+    if (username === 'admin') role = 'Administrator';
+    if (username === 'mgr') role = 'Manager';
 
-    const mockUser: User = {
-      username,
-      role,
-      displayName: username.charAt(0).toUpperCase() + username.slice(1),
-      token: 'mock-jwt-token-' + Math.random().toString(36).substring(7)
-    };
-
-    return of(mockUser).pipe(
+    const user: User = { id: 'u1', username, role, name: username.toUpperCase() };
+    
+    return of(user).pipe(
       delay(800),
-      tap(user => {
-        localStorage.setItem(this.AUTH_KEY, JSON.stringify(user));
-        this.currentUser.set(user);
+      tap(u => {
+        this.currentUser.set(u);
+        localStorage.setItem('erp_auth', JSON.stringify(u));
       })
     );
   }
 
   logout() {
-    localStorage.removeItem(this.AUTH_KEY);
     this.currentUser.set(null);
+    localStorage.removeItem('erp_auth');
     this.router.navigate(['/login']);
-  }
-
-  private getStoredUser(): User | null {
-    const data = localStorage.getItem(this.AUTH_KEY);
-    return data ? JSON.parse(data) : null;
   }
 
   isAuthenticated(): boolean {
     return !!this.currentUser();
+  }
+
+  hasRole(roles: string[]): boolean {
+    const user = this.currentUser();
+    return !!user && roles.includes(user.role);
   }
 }
