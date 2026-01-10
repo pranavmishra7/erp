@@ -1,4 +1,8 @@
+# Angular / Node
 node_modules/
 dist/
+.angular/
 *.log
 .env
+.idea/
+.vscode/
